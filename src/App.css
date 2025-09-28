@@ -1,0 +1,112 @@
+/* App组件样式 */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+}
+
+.main-layout {
+  flex: 1;
+  margin-left: 200px; /* 为侧边栏留出空间 */
+  transition: margin-left 0.2s;
+  max-width: calc(100vw - 200px); /* 确保不会超出视口宽度 */
+  overflow-x: hidden; /* 防止水平滚动 */
+}
+
+.main-layout.collapsed {
+  margin-left: 80px; /* 折叠状态下的边距 */
+  max-width: calc(100vw - 80px); /* 折叠状态下的最大宽度 */
+}
+
+.main-content {
+  margin: 0;
+  padding: 24px;
+  background-color: #f5f5f5;
+  min-height: calc(100vh - 64px);
+}
+
+/* 页面标题样式 */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0;
+}
+
+.page-description {
+  color: #8c8c8c;
+  margin-top: 8px;
+}
+
+/* 卡片容器样式 */
+.card-container {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  overflow-x: auto; /* 确保内容不会超出容器 */
+  max-width: 100%; /* 确保容器不会超出父元素 */
+}
+
+/* 统计卡片样式 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.stat-title {
+  color: #8c8c8c;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 4px;
+}
+
+.stat-change {
+  font-size: 12px;
+  color: #52c41a;
+}
+
+.stat-change.negative {
+  color: #ff4d4f;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 16px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .page-title {
+    font-size: 20px;
+  }
+}
